@@ -1,0 +1,94 @@
+/* =========================================
+   PROJECT: Satisfying To-Do List UI
+   AUTHOR: Coder Kaushal
+========================================= */
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+
+body {
+    display: flex; justify-content: center; align-items: center;
+    min-height: 100vh; background-color: #0f1115; color: #fff;
+}
+
+/* Main App Card */
+.todo-wrapper {
+    background: #1a1d24; width: 400px; padding: 35px 30px;
+    border-radius: 25px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    position: relative; overflow: hidden;
+}
+
+.todo-header h2 { font-size: 28px; font-weight: 700; margin-bottom: 5px; }
+.todo-header p { color: #888; font-size: 14px; margin-bottom: 25px; }
+
+/* Input Group */
+.input-group { display: flex; gap: 10px; margin-bottom: 30px; }
+
+.input-group input {
+    flex: 1; padding: 15px; background: #0f1115;
+    border: 1px solid #2a2f3a; border-radius: 12px;
+    color: #fff; font-size: 16px; outline: none; transition: 0.3s;
+}
+.input-group input:focus { border-color: #2ed573; box-shadow: 0 0 10px rgba(46, 213, 115, 0.2); }
+
+#add-btn {
+    width: 50px; height: 50px; border: none; border-radius: 12px;
+    background: #2ed573; color: #1a1d24; font-size: 24px; font-weight: bold;
+    cursor: pointer; transition: 0.3s;
+}
+#add-btn:hover { background: #26b361; transform: scale(1.05); }
+
+/* Task List */
+.task-list { list-style: none; display: flex; flex-direction: column; gap: 15px; }
+
+.task-item {
+    display: flex; align-items: center; background: #222630;
+    padding: 15px 20px; border-radius: 15px; transition: all 0.3s ease;
+    border: 1px solid transparent; animation: slideIn 0.3s ease forwards;
+}
+.task-item:hover { border-color: rgba(255,255,255,0.1); transform: translateY(-2px); }
+
+@keyframes slideIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Custom Checkbox Design */
+.custom-checkbox { position: relative; display: inline-block; width: 24px; height: 24px; margin-right: 15px; cursor: pointer; }
+.custom-checkbox input { opacity: 0; width: 0; height: 0; }
+.checkmark {
+    position: absolute; top: 0; left: 0; height: 24px; width: 24px;
+    background-color: #0f1115; border: 2px solid #555; border-radius: 50%;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.custom-checkbox:hover input ~ .checkmark { border-color: #2ed573; }
+.custom-checkbox input:checked ~ .checkmark { background-color: #2ed573; border-color: #2ed573; }
+
+/* Checkmark Tick Icon */
+.checkmark:after {
+    content: ""; position: absolute; display: none;
+    left: 8px; top: 4px; width: 5px; height: 10px;
+    border: solid #1a1d24; border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+.custom-checkbox input:checked ~ .checkmark:after { display: block; animation: popIn 0.3s ease forwards; }
+
+@keyframes popIn { 0% { transform: scale(0) rotate(45deg); } 100% { transform: scale(1) rotate(45deg); } }
+
+/* Task Text & Strike-through */
+.task-text { flex: 1; font-size: 16px; color: #eee; transition: all 0.4s ease; position: relative; }
+.task-text::after {
+    content: ''; position: absolute; left: 0; top: 50%; height: 2px; width: 0%;
+    background: #888; transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.task-item.completed .task-text { color: #666; }
+.task-item.completed .task-text::after { width: 100%; }
+
+/* Delete Button */
+.delete-btn {
+    background: transparent; border: none; font-size: 16px; cursor: pointer;
+    opacity: 0.3; transition: 0.3s;
+}
+.delete-btn:hover { opacity: 1; transform: scale(1.2); }
+
+/* UI Credit */
+.ui-credit-inside { margin-top: 35px; color: #666; font-size: 12px; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 15px; text-align: center; }
+.ui-credit-inside a { color: #2ed573; text-decoration: none; font-weight: bold; transition: 0.3s; }
+.ui-credit-inside a:hover { color: #fff; text-shadow: 0 0 10px #2ed573; }

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Coder Kaushal">
+    <title>Satisfying To-Do List | Coder Kaushal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="container">
+        <section class="todo-wrapper" id="todo-wrapper">
+            
+            <header class="todo-header">
+                <h2>Daily Tasks 🎯</h2>
+                <p>Stay focused, get it done.</p>
+            </header>
+
+            <div class="input-group">
+                <input type="text" id="task-input" placeholder="What needs to be done?" autocomplete="off">
+                <button id="add-btn">+</button>
+            </div>
+
+            <ul class="task-list" id="task-list">
+                <li class="task-item">
+                    <label class="custom-checkbox">
+                        <input type="checkbox" class="task-check">
+                        <span class="checkmark"></span>
+                    </label>
+                    <span class="task-text">Shoot a new Reel video 🎬</span>
+                    <button class="delete-btn">🗑️</button>
+                </li>
+            </ul>
+
+            <div class="ui-credit-inside">
+                Coded with 💻 by <a href="https://coderkaushal.netlify.app" target="_blank">Coder Kaushal</a>
+            </div>
+
+        </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    
+    <script src="script.js"></script>
+</body>
+</html>
